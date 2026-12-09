@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel principal | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(137, 155, 114, 0.10), transparent 28%),
+                radial-gradient(circle at 90% 90%, rgba(174, 145, 104, 0.10), transparent 30%),
+                #eeeade;
+            color: #354438;
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: #405a43;
+            color: #faf8f0;
+            padding: 19px 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(48, 67, 48, 0.13);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icono {
+            width: 43px;
+            height: 43px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 650;
+            letter-spacing: 0.2px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .usuario-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #e4eadf;
+        }
+
+        .usuario-icono {
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .usuario-info strong {
+            color: white;
+            font-weight: 600;
+        }
+
+        .usuario form {
+            margin: 0;
+        }
+
+        .btn-salir {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-salir:hover {
+            background: #a84d43;
+            border-color: #a84d43;
+            transform: translateY(-1px);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            padding: 42px 45px;
+            max-width: 1250px;
+            margin: auto;
+            min-height: calc(100vh - 145px);
+        }
+
+        .bienvenida {
+            background: rgba(250, 248, 240, 0.88);
+            padding: 30px 34px;
+            border-radius: 15px;
+            border: 1px solid #e2e2d5;
+            box-shadow: 0 4px 15px rgba(65, 77, 53, 0.04);
+            margin-bottom: 38px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bienvenida::after {
+            content: "🌾";
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 65px;
+            opacity: 0.13;
+        }
+
+        .bienvenida h1 {
+            color: #405a43;
+            font-size: 28px;
+            margin: 0 0 9px;
+            font-weight: 700;
+        }
+
+        .bienvenida > p {
+            color: #818979;
+            font-size: 14px;
+            margin: 0 0 18px;
+        }
+
+        .rol {
+            display: inline-block;
+            background: #e6eadb;
+            color: #536e54;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border: 1px solid #d9dfca;
+        }
+
+        .organizacion {
+            margin-top: 17px !important;
+            color: #596651 !important;
+            font-size: 13px !important;
+        }
+
+        .organizacion strong {
+            color: #405a43;
+        }
+
+        .mensaje-error {
+            margin-top: 17px !important;
+            color: #a33d32 !important;
+            background: #f8e9e4;
+            border: 1px solid #e9c9bd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px !important;
+            display: inline-block;
+        }
+
+        /* SECCIONES */
+
+        .seccion {
+            margin-top: 35px;
+        }
+
+        .titulo-seccion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .titulo-seccion h2 {
+            color: #405a43;
+            font-size: 20px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .linea {
+            flex: 1;
+            height: 1px;
+            background: #d8ddcf;
+        }
+
+        /* TARJETAS DE NAVEGACIÓN */
+
+        .contenedor-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .enlace-tarjeta {
+            display: flex;
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+            outline: none;
+        }
+
+        .tarjeta {
+            background: #faf8f0;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e3e3d7;
+            box-shadow: 0 4px 13px rgba(65, 77, 53, 0.045);
+            width: 100%;
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #899b72;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .enlace-tarjeta:hover .tarjeta {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(65, 77, 53, 0.11);
+            border-color: #cbd5bf;
+        }
+
+        .enlace-tarjeta:hover .tarjeta::before {
+            transform: scaleX(1);
+        }
+
+        .icono-tarjeta {
+            width: 47px;
+            height: 47px;
+            background: #e9eddf;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .tarjeta h3 {
+            color: #405a43;
+            margin: 0 0 10px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .tarjeta p {
+            color: #818979;
+            line-height: 1.6;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .acceso {
+            color: #72865e;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .tarjeta-sin-rol {
+            background: #faf8f0;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e3e3d7;
+            box-shadow: 0 4px 13px rgba(65, 77, 53, 0.045);
+        }
+
+        .tarjeta-sin-rol h3 {
+            color: #405a43;
+            margin-top: 0;
+        }
+
+        .tarjeta-sin-rol p {
+            color: #818979;
+            font-size: 14px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #929583;
+            font-size: 12px;
+            border-top: 1px solid rgba(150, 155, 130, 0.18);
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 22px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            main {
+                padding: 25px 20px;
+            }
+
+            .bienvenida {
+                padding: 25px 22px;
+            }
+
+            .bienvenida h1 {
+                font-size: 23px;
+            }
+
+            .bienvenida::after {
+                right: 15px;
+                font-size: 45px;
+            }
+
+            .contenedor-tarjetas {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .tarjeta {
+                min-height: 175px;
+            }
+
+            .usuario {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .usuario-info {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .usuario {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .btn-salir {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="marca">
+            <div class="marca-icono">🌾</div>
+            <h2>Banco de Alimentos</h2>
+        </div>
+
+        <div class="usuario">
+
+            <div class="usuario-info">
+                <div class="usuario-icono">👤</div>
+                <span>{{ usuario }} | <strong>{{ rol }}</strong></span>
+            </div>
+
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-salir">Cerrar sesión ↗</button>
+            </form>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="bienvenida">
+
+            <h1>Bienvenido, {{ usuario }}</h1>
+
+            <p>Panel de control del Sistema de Trazabilidad.</p>
+
+            <span class="rol">{{ rol }}</span>
+
+            {% if rol == 'Representante' %}
+                {% if organizacion %}
+                    <p class="organizacion">
+                        <strong>Organización:</strong>
+                        {{ organizacion.nombre }}
+                    </p>
+                {% else %}
+                    <p class="mensaje-error">
+                        Tu usuario todavía no tiene una organización asignada.
+                        Contacta al administrador.
+                    </p>
+                {% endif %}
+            {% endif %}
+
+        </section>
+
+
+        {% if rol == 'Administrador' %}
+
+            <section class="seccion">
+
+                <div class="titulo-seccion">
+                    <h2>Administración del sistema</h2>
+                    <div class="linea"></div>
+                </div>
+
+                <div class="contenedor-tarjetas">
+
+                    <a href="{% url 'lista_donantes' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">🤝</div>
+                            <h3>Donantes</h3>
+                            <p>
+                                Administración de las personas y empresas
+                                que realizan donaciones.
+                            </p>
+                            <span class="acceso">Administrar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'lista_alimentos' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">📦</div>
+                            <h3>Alimentos</h3>
+                            <p>
+                                Control del catálogo de alimentos
+                                y sus unidades de medida.
+                            </p>
+                            <span class="acceso">Consultar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'lista_organizaciones' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">🏢</div>
+                            <h3>Organizaciones</h3>
+                            <p>
+                                Administración de las organizaciones
+                                beneficiarias.
+                            </p>
+                            <span class="acceso">Administrar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'lista_usuarios' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">👥</div>
+                            <h3>Usuarios</h3>
+                            <p>
+                                Gestión de cuentas, grupos y permisos
+                                de acceso.
+                            </p>
+                            <span class="acceso">Administrar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'trazabilidad' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">🔎</div>
+                            <h3>Trazabilidad</h3>
+                            <p>
+                                Consulta el origen, los lotes, los donantes
+                                y el destino de los alimentos entregados.
+                            </p>
+                            <span class="acceso">Consultar →</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+        {% elif rol == 'Almacenista' %}
+
+            <section class="seccion">
+
+                <div class="titulo-seccion">
+                    <h2>Gestión de almacén</h2>
+                    <div class="linea"></div>
+                </div>
+
+                <div class="contenedor-tarjetas">
+
+                    <a href="{% url 'recibir_lote' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">📥</div>
+                            <h3>Recepción de donaciones</h3>
+                            <p>
+                                Registro de alimentos recibidos
+                                y sus respectivos lotes.
+                            </p>
+                            <span class="acceso">Registrar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'lista_inventario' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">📋</div>
+                            <h3>Inventario</h3>
+                            <p>
+                                Consulta de existencias, fechas
+                                de recepción y caducidades.
+                            </p>
+                            <span class="acceso">Consultar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'lista_solicitudes' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">📝</div>
+                            <h3>Solicitudes</h3>
+                            <p>
+                                Consulta los productos solicitados
+                                por las organizaciones y su disponibilidad.
+                            </p>
+                            <span class="acceso">Consultar →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'trazabilidad' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">🔎</div>
+                            <h3>Trazabilidad</h3>
+                            <p>
+                                Consulta el origen, los lotes, los donantes
+                                y el destino de los alimentos entregados.
+                            </p>
+                            <span class="acceso">Consultar →</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+        {% elif rol == 'Representante' %}
+
+            <section class="seccion">
+
+                <div class="titulo-seccion">
+                    <h2>Gestión de solicitudes</h2>
+                    <div class="linea"></div>
+                </div>
+
+                <div class="contenedor-tarjetas">
+
+                    <a href="{% url 'nueva_solicitud' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">➕</div>
+                            <h3>Nueva solicitud</h3>
+                            <p>
+                                Registro de solicitudes de alimentos
+                                para tu organización.
+                            </p>
+                            <span class="acceso">Crear solicitud →</span>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'historial_solicitudes' %}" class="enlace-tarjeta">
+                        <div class="tarjeta">
+                            <div class="icono-tarjeta">📚</div>
+                            <h3>Historial de solicitudes</h3>
+                            <p>
+                                Consulta las solicitudes realizadas
+                                por tu organización.
+                            </p>
+                            <span class="acceso">Ver historial →</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+        {% else %}
+
+            <section class="tarjeta-sin-rol">
+                <h3>Acceso sin rol asignado</h3>
+                <p>
+                    Tu cuenta todavía no tiene un grupo autorizado.
+                    Contacta al administrador.
+                </p>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Sistema de Trazabilidad | Banco de Alimentos
+    </footer>
+
+</body>
+</html>

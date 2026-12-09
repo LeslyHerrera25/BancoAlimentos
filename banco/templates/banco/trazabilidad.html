@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trazabilidad | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 23px 35px;
+        }
+
+        header h2 {
+            margin: 0;
+            color: white;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #315b45;
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        .descripcion {
+            color: #849087;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .contenedor {
+            background: #fffefa;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            border: 1px solid #e8ebe3;
+            box-shadow: 0 5px 18px rgba(40, 65, 45, 0.08);
+        }
+
+        .titulo-seccion {
+            color: #315b45;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .texto-ayuda {
+            color: #849087;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        form {
+            display: flex;
+            align-items: end;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .campo {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        label {
+            display: block;
+            color: #405746;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8dfd5;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #34483b;
+            outline: none;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #78977a;
+            box-shadow: 0 0 0 3px rgba(120, 151, 122, 0.15);
+        }
+
+        .boton {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: #547b5a;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: #426748;
+            transform: translateY(-1px);
+        }
+
+        .boton-volver {
+            background: #e5eadf;
+            color: #405746;
+        }
+
+        .boton-volver:hover {
+            background: #d9e1d2;
+        }
+
+        .mensaje-error {
+            padding: 14px 16px;
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #ebcbc4;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .resultado-encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .folio {
+            display: inline-block;
+            background: #eaf0e6;
+            color: #426748;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e9df;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8ebe3;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #315b45;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f7f8f2;
+        }
+
+        td:first-child {
+            color: #547b5a;
+            font-weight: bold;
+        }
+
+        .sin-resultados {
+            text-align: center;
+            padding: 30px;
+            color: #849087;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #849087;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 0 15px;
+                margin: 22px auto;
+            }
+
+            .encabezado {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .encabezado .boton {
+                width: 100%;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .campo {
+                width: 100%;
+            }
+
+            form .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Banco de Alimentos</h2>
+</header>
+
+<main>
+
+    <section class="encabezado">
+        <div>
+            <h1>Consulta de trazabilidad</h1>
+            <p class="descripcion">
+                Consulta el origen y destino de los alimentos entregados.
+            </p>
+        </div>
+
+        <a href="{% url 'panel' %}" class="boton boton-volver">
+            Volver al panel
+        </a>
+    </section>
+
+    <section class="contenedor">
+
+        <h2 class="titulo-seccion">Buscar solicitud</h2>
+
+        <p class="texto-ayuda">
+            Ingresa el folio de la solicitud para consultar sus entregas y conocer
+            el origen de los alimentos utilizados.
+        </p>
+
+        <form method="GET">
+
+            <div class="campo">
+                <label for="folio">Folio de solicitud</label>
+
+                <input
+                    type="number"
+                    id="folio"
+                    name="folio"
+                    placeholder="Ej. 1007"
+                    value="{{ folio }}"
+                    min="1"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="boton">
+                Consultar trazabilidad
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="mensaje-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </section>
+
+    {% if resultados %}
+
+    <section class="contenedor">
+
+        <div class="resultado-encabezado">
+            <h2 class="titulo-seccion">Resultados de la consulta</h2>
+
+            <span class="folio">
+                Folio consultado: {{ folio }}
+            </span>
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Organización</th>
+                        <th>Alimento</th>
+                        <th>Cantidad entregada</th>
+                        <th>Fecha de salida</th>
+                        <th>Lote</th>
+                        <th>Donante</th>
+                        <th>Recepción</th>
+                        <th>Caducidad</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for registro in resultados %}
+                    <tr>
+                        <td>{{ registro.Folio }}</td>
+                        <td>{{ registro.Organizacion }}</td>
+                        <td>{{ registro.Alimento }}</td>
+                        <td>{{ registro.CantidadEntregada }}</td>
+                        <td>{{ registro.FechaSalida|date:"d/m/Y H:i" }}</td>
+                        <td>{{ registro.IdLote }}</td>
+                        <td>{{ registro.Donante }}</td>
+                        <td>{{ registro.Recepcion|date:"d/m/Y" }}</td>
+                        <td>{{ registro.Caducidad|date:"d/m/Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    {% elif busqueda_realizada and not error %}
+
+    <section class="contenedor sin-resultados">
+        No se encontraron registros de entregas.
+    </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>

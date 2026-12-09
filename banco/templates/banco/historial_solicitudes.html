@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de solicitudes | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 25px 30px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(49, 91, 69, 0.10);
+        }
+
+        header h2 {
+            margin: 0 0 10px;
+            font-size: 23px;
+        }
+
+        header p {
+            margin: 0;
+            color: #e3ebe2;
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .introduccion {
+            margin-bottom: 25px;
+        }
+
+        .introduccion h1 {
+            color: #315b45;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .introduccion p {
+            color: #718075;
+            line-height: 1.5;
+        }
+
+        .tarjeta {
+            background: #fffefa;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            border: 1px solid #e7e8dc;
+            box-shadow: 0 4px 12px rgba(49, 91, 69, 0.06);
+            overflow-x: auto;
+        }
+
+        .encabezado-solicitud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e8e9e1;
+            margin-bottom: 18px;
+        }
+
+        .encabezado-solicitud h3 {
+            color: #315b45;
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .datos-solicitud {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .dato {
+            background: #f3f1e9;
+            border: 1px solid #e7e8dc;
+            border-radius: 9px;
+            padding: 13px 15px;
+        }
+
+        .dato strong {
+            display: block;
+            color: #547b5a;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 7px;
+        }
+
+        .dato span {
+            color: #34483b;
+            font-size: 14px;
+        }
+
+        h4 {
+            color: #547b5a;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e8e9e1;
+            font-size: 14px;
+        }
+
+        th {
+            background: #e9eee5;
+            color: #315b45;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #f8f8f2;
+        }
+
+        .sin-detalles {
+            color: #858f85;
+            text-align: center;
+            padding: 18px;
+            font-style: italic;
+        }
+
+        .vacio {
+            background: #fffefa;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e7e8dc;
+            color: #718075;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(49, 91, 69, 0.05);
+        }
+
+        .vacio p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #e5eadf;
+            color: #405a45;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: #d8e1d2;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #899187;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .contenedor {
+                padding: 22px 15px;
+            }
+
+            header {
+                padding: 22px;
+            }
+
+            .introduccion h1 {
+                font-size: 25px;
+            }
+
+            .tarjeta {
+                padding: 18px;
+            }
+
+            .datos-solicitud {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .boton {
+                display: block;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="introduccion">
+        <h1>Historial de solicitudes</h1>
+        <p>Consulta las solicitudes realizadas por tu organización y los alimentos registrados en cada una.</p>
+    </div>
+
+    <header>
+        <h2>Banco de Alimentos</h2>
+        <p>Organización: {{ organizacion.nombre }}</p>
+    </header>
+
+    {% for item in historial %}
+
+        <div class="tarjeta">
+
+            <div class="encabezado-solicitud">
+                <h3>Folio: {{ item.solicitud.folio }}</h3>
+            </div>
+
+            <div class="datos-solicitud">
+
+                <div class="dato">
+                    <strong>Fecha de solicitud</strong>
+                    <span>{{ item.solicitud.fecha }}</span>
+                </div>
+
+                <div class="dato">
+                    <strong>Estado</strong>
+                    <span>{{ item.solicitud.estado }}</span>
+                </div>
+
+            </div>
+
+            <h4>Alimentos solicitados</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alimento</th>
+                        <th>Cantidad</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for detalle in item.detalles %}
+                        <tr>
+                            <td>{{ detalle.idalimento.nombre }}</td>
+                            <td>{{ detalle.cantidad }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2" class="sin-detalles">
+                                Sin detalles registrados.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    {% empty %}
+
+        <div class="vacio">
+            <p>Tu organización todavía no tiene solicitudes registradas.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'panel' %}" class="boton">
+        Volver al panel
+    </a>
+
+</div>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>

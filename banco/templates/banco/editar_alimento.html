@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar alimento | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        h1 {
+            color: #315b45;
+            margin: 0 0 12px;
+            font-size: 27px;
+        }
+
+        .descripcion {
+            color: #788579;
+            margin: 0 0 25px;
+            line-height: 1.5;
+        }
+
+        .formulario {
+            background: #fffefa;
+            padding: 32px;
+            border-radius: 15px;
+            border: 1px solid #e5e7dc;
+            box-shadow: 0 4px 15px rgba(49, 91, 69, 0.07);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 21px;
+            margin-bottom: 8px;
+            color: #456849;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5ddd1;
+            border-radius: 8px;
+            background: #fdfdf9;
+            color: #34483b;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #789477;
+            box-shadow: 0 0 0 3px rgba(120, 148, 119, 0.15);
+        }
+
+        input:disabled {
+            background: #edf0e9;
+            color: #849084;
+            border-color: #e0e5dc;
+            cursor: not-allowed;
+        }
+
+        .error {
+            background: #f8e9e5;
+            color: #a3483d;
+            padding: 13px 16px;
+            border-radius: 8px;
+            border: 1px solid #efd1ca;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        button, .boton {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #547b5a;
+            color: white;
+        }
+
+        button:hover {
+            background: #3e6546;
+            transform: translateY(-2px);
+        }
+
+        .boton {
+            background: #e5eadf;
+            color: #456849;
+        }
+
+        .boton:hover {
+            background: #d5dfce;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #89958a;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 25px;
+            }
+
+            .formulario {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+
+            .botones button,
+            .botones .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🌾 Banco de Alimentos</h2>
+    </header>
+
+    <main>
+        <h1>Editar alimento</h1>
+
+        <p class="descripcion">
+            Modifica los datos del alimento seleccionado.
+        </p>
+
+        <section class="formulario">
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>ID del alimento</label>
+                <input type="text" value="{{ alimento.idalimento }}" disabled>
+
+                <label>Nombre del alimento</label>
+                <input type="text" name="nombre"
+                       value="{{ alimento.nombre }}" maxlength="100" required>
+
+                <label>Unidad de medida</label>
+                <input type="text" name="unidad"
+                       value="{{ alimento.unidad }}" maxlength="15" required>
+
+                <div class="botones">
+                    <button type="submit">Guardar cambios</button>
+
+                    <a href="{% url 'lista_alimentos' %}" class="boton">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </section>
+    </main>
+
+    <footer>
+        Sistema de Trazabilidad | Banco de Alimentos
+    </footer>
+
+</body>
+</html>

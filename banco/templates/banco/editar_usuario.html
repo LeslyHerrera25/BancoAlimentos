@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar usuario | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 22px 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 750px;
+            margin: auto;
+            padding: 35px 30px;
+        }
+
+        h1 {
+            color: #315b45;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .descripcion {
+            color: #718075;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .contenedor {
+            background: #fffefa;
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid #e7e8dc;
+            box-shadow: 0 4px 12px rgba(49, 91, 69, 0.06);
+        }
+
+        .subtitulo {
+            color: #547b5a;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8e9e1;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #405a45;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dbd1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fffefa;
+            color: #34483b;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #789779;
+            box-shadow: 0 0 0 3px rgba(84, 123, 90, 0.12);
+        }
+
+        .seccion {
+            margin-top: 28px;
+        }
+
+        .estado {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding: 15px;
+            background: #f3f1e9;
+            border: 1px solid #e7e8dc;
+            border-radius: 9px;
+        }
+
+        .estado input {
+            width: 17px;
+            height: 17px;
+            accent-color: #547b5a;
+            cursor: pointer;
+        }
+
+        .estado label {
+            margin: 0;
+            cursor: pointer;
+            color: #405a45;
+        }
+
+        .error {
+            color: #a84f45;
+            background: #f7e9e5;
+            border: 1px solid #efd5cf;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #e8e9e1;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #547b5a;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: #3f6548;
+            transform: translateY(-1px);
+        }
+
+        .boton-cancelar {
+            background: #e5eadf;
+            color: #405a45;
+        }
+
+        .boton-cancelar:hover {
+            background: #d8e1d2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #899187;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 25px 15px;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+
+            .boton {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Banco de Alimentos</h2>
+</header>
+
+<main>
+
+    <h1>Editar usuario</h1>
+    <p class="descripcion">
+        Modifica los datos y el rol de la cuenta seleccionada.
+    </p>
+
+    <section class="contenedor">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <h3 class="subtitulo">Información de la cuenta</h3>
+
+            <label for="username">Nombre de usuario</label>
+            <input type="text" id="username" name="username"
+                   value="{{ usuario.username }}" required>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email"
+                   value="{{ usuario.email }}">
+
+            <div class="seccion">
+
+                <h3 class="subtitulo">Asignación de acceso</h3>
+
+                <label for="rol">Rol del usuario</label>
+                <select id="rol" name="rol" required>
+                    <option value="">Selecciona un rol</option>
+
+                    {% for grupo in grupos %}
+                        <option value="{{ grupo.name }}"
+                            {% if grupo_actual and grupo.name == grupo_actual.name %}selected{% endif %}>
+                            {{ grupo.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="organizacion">Organización del representante</label>
+                <select id="organizacion" name="organizacion">
+                    <option value="">Selecciona una organización</option>
+                    {% for organizacion in organizaciones %}
+                        <option value="{{ organizacion.idorganizacion }}"
+                            {% if relacion_actual and organizacion.idorganizacion == relacion_actual.idorganizacion_id %}selected{% endif %}>
+                            {{ organizacion.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <div class="estado">
+                    <input type="checkbox" id="is_active" name="is_active"
+                           {% if usuario.is_active %}checked{% endif %}>
+                    <label for="is_active">Usuario activo</label>
+                </div>
+
+            </div>
+
+            {% if messages %}
+                {% for mensaje in messages %}
+                    <p class="error">{{ mensaje }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="botones">
+                <button type="submit" class="boton">
+                    Guardar cambios
+                </button>
+
+                <a href="{% url 'lista_usuarios' %}" class="boton boton-cancelar">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>

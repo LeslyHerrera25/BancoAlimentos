@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(circle at 15% 20%, rgba(142, 157, 113, 0.15), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(174, 145, 104, 0.13), transparent 35%),
+                linear-gradient(135deg, #eee9dc, #e4e6d8, #f0eadf);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Detalles decorativos del fondo */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(105, 125, 87, 0.15);
+            top: -130px;
+            left: -100px;
+            box-shadow:
+                0 0 0 25px rgba(105, 125, 87, 0.025),
+                0 0 0 55px rgba(105, 125, 87, 0.025);
+        }
+
+        body::after {
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(142, 119, 88, 0.13);
+            bottom: -200px;
+            right: -120px;
+            box-shadow:
+                0 0 0 30px rgba(142, 119, 88, 0.025),
+                0 0 0 65px rgba(142, 119, 88, 0.025);
+        }
+
+        .contenedor {
+            position: relative;
+            z-index: 1;
+            background: rgba(250, 248, 240, 0.96);
+            width: 420px;
+            max-width: 100%;
+            padding: 45px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 45px rgba(65, 77, 53, 0.13);
+        }
+
+        .icono {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            background: #e6eadb;
+            border: 1px solid #d8dfca;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #385642;
+            font-size: 27px;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #89917d;
+            font-size: 14px;
+            margin: 0 0 28px;
+            letter-spacing: 0.3px;
+        }
+
+        .separador {
+            width: 48px;
+            height: 4px;
+            background: #899b72;
+            border-radius: 10px;
+            margin: 0 auto 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5949;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d9ddcf;
+            border-radius: 9px;
+            font-size: 14px;
+            color: #455344;
+            background: #f6f5ed;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #899b72;
+            background: #fffdf7;
+            box-shadow: 0 0 0 3px rgba(137, 155, 114, 0.14);
+        }
+
+        input::placeholder {
+            color: #a3a795;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: #536e54;
+            color: #fffdf7;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #405a43;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(64, 90, 67, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #a33d32;
+            background: #f8e9e4;
+            border: 1px solid #e9c9bd;
+            padding: 12px;
+            border-radius: 9px;
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .pie {
+            text-align: center;
+            color: #9a9d8b;
+            font-size: 12px;
+            margin-top: 30px;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="icono">🌾</div>
+
+        <h1>Banco de Alimentos</h1>
+        <p class="subtitulo">Sistema de gestión y trazabilidad</p>
+
+        <div class="separador"></div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Usuario</label>
+            <input type="text" name="usuario" placeholder="Ingresa tu usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="contrasena" placeholder="Ingresa tu contraseña" required>
+
+            <button type="submit">Iniciar sesión →</button>
+        </form>
+
+        <div class="pie">
+            Banco de Alimentos | Sistema administrativo
+        </div>
+
+    </div>
+
+</body>
+</html>

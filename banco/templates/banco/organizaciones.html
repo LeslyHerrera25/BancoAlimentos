@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organizaciones | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        .contenedor {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 30px;
+            background: #fffefa;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(40, 65, 45, 0.08);
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #315b45;
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+
+        .descripcion {
+            color: #849087;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .boton {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            transform: translateY(-1px);
+        }
+
+        .boton-verde {
+            background: #547b5a;
+            color: white;
+        }
+
+        .boton-verde:hover {
+            background: #426748;
+        }
+
+        .mensaje {
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #ebcbc4;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e9df;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fffefa;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e8ebe3;
+            font-size: 14px;
+        }
+
+        th {
+            background: #315b45;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f7f8f2;
+        }
+
+        td:first-child {
+            color: #718074;
+            font-weight: bold;
+        }
+
+        .acciones {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editar {
+            color: #547b5a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: #eaf0e6;
+            transition: background 0.2s;
+        }
+
+        .editar:hover {
+            background: #dce7d7;
+        }
+
+        .eliminar {
+            background: #f3e5e1;
+            color: #a84f45;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .eliminar:hover {
+            background: #ead3cd;
+        }
+
+        .acciones form {
+            margin: 0;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 25px;
+            color: #547b5a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            color: #315b45;
+            text-decoration: underline;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+            color: #849087;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                margin: 12px auto;
+                padding: 20px;
+            }
+
+            .encabezado {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .encabezado .boton {
+                width: 100%;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+
+        <div>
+            <h2>Organizaciones registradas</h2>
+            <p class="descripcion">
+                Consulta y administra las organizaciones del banco de alimentos.
+            </p>
+        </div>
+
+        <a href="{% url 'crear_organizacion' %}" class="boton boton-verde">
+            + Registrar organización
+        </a>
+
+    </div>
+
+    {% if error == 'relacionado' %}
+        <div class="mensaje">
+            No se puede eliminar esta organización porque tiene solicitudes relacionadas.
+        </div>
+    {% endif %}
+
+    <div class="tabla-contenedor">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Zona</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for organizacion in organizaciones %}
+                    <tr>
+                        <td>{{ organizacion.idorganizacion }}</td>
+                        <td>{{ organizacion.nombre }}</td>
+                        <td>{{ organizacion.zona }}</td>
+
+                        <td>
+                            <div class="acciones">
+
+                                <a
+                                    href="{% url 'editar_organizacion' organizacion.idorganizacion %}"
+                                    class="editar">
+                                    Editar
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'eliminar_organizacion' organizacion.idorganizacion %}"
+                                    onsubmit="return confirm('¿Estás segura de eliminar esta organización?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="eliminar">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="vacio">
+                            No hay organizaciones registradas.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="{% url 'panel' %}" class="volver">
+        ← Volver al panel principal
+    </a>
+
+</div>
+
+</body>
+</html>

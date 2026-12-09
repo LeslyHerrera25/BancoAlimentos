@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nueva solicitud | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 23px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 32px;
+            background: #fffefa;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(40, 65, 45, 0.08);
+        }
+
+        h2 {
+            color: #315b45;
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        .descripcion {
+            color: #718074;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        h3 {
+            color: #315b45;
+            font-size: 18px;
+            margin: 28px 0 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #405746;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8dfd5;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #34483b;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #78977a;
+            box-shadow: 0 0 0 3px rgba(120, 151, 122, 0.15);
+        }
+
+        .campo {
+            margin-bottom: 22px;
+            max-width: 350px;
+        }
+
+        .ayuda {
+            color: #849087;
+            font-size: 13px;
+            margin: 0 0 18px;
+            line-height: 1.5;
+        }
+
+        .detalle {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+            padding: 18px;
+            margin-bottom: 14px;
+            background: #f7f7f0;
+            border: 1px solid #e5e9df;
+            border-radius: 11px;
+        }
+
+        .boton {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 19px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            transform: translateY(-1px);
+        }
+
+        .boton-verde {
+            background: #547b5a;
+            color: white;
+        }
+
+        .boton-verde:hover {
+            background: #426748;
+        }
+
+        .boton-rojo {
+            background: #f3e5e1;
+            color: #a84f45;
+            padding: 11px 16px;
+        }
+
+        .boton-rojo:hover {
+            background: #ead3cd;
+        }
+
+        .boton-gris {
+            background: #e5eadf;
+            color: #405746;
+        }
+
+        .boton-gris:hover {
+            background: #d9e1d2;
+        }
+
+        .agregar {
+            margin-top: 3px;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #e8ebe3;
+        }
+
+        .mensaje {
+            padding: 13px 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .mensaje.success {
+            background: #e6f1e5;
+            color: #386641;
+            border: 1px solid #c6dfc4;
+        }
+
+        .mensaje.error {
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #ebcbc4;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 20px;
+            }
+
+            .contenedor {
+                margin: 18px;
+                padding: 22px;
+            }
+
+            .detalle {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .campo {
+                max-width: none;
+            }
+
+            .acciones {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acciones .boton {
+                width: 100%;
+            }
+
+            .agregar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Banco de Alimentos</h1>
+    </header>
+
+    <main class="contenedor">
+
+        <h2>Registrar nueva solicitud</h2>
+
+        <p class="descripcion">
+            Registra los alimentos y las cantidades que necesita tu organización.
+        </p>
+
+        {% for message in messages %}
+            <div class="mensaje {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="fecha">Fecha de solicitud</label>
+                <input
+                    type="date"
+                    id="fecha"
+                    name="fecha"
+                    min="{{ hoy }}"
+                    required
+                >
+            </div>
+
+            <h3>Alimentos solicitados</h3>
+
+            <p class="ayuda">
+                Puedes agregar uno o varios alimentos a la solicitud.
+            </p>
+
+            <div id="contenedor-detalles">
+
+                <div class="detalle">
+
+                    <div>
+                        <label>Alimento</label>
+
+                        <select name="alimento" required>
+                            <option value="">Selecciona un alimento</option>
+
+                            {% for alimento in alimentos %}
+                                <option value="{{ alimento.idalimento }}">
+                                    {{ alimento.nombre }} ({{ alimento.unidad }})
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Cantidad</label>
+                        <input
+                            type="number"
+                            name="cantidad"
+                            min="1"
+                            max="500"
+                            step="1"
+                            required
+                        >
+                        <p class="ayuda">
+                            Puedes solicitar entre 1 y 500 unidades por alimento
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="boton boton-rojo eliminar-detalle"
+                    >
+                        Quitar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="boton boton-gris agregar"
+                id="agregar-alimento"
+            >
+                + Agregar otro alimento
+            </button>
+
+            <div class="acciones">
+
+                <button
+                    type="submit"
+                    class="boton boton-verde"
+                >
+                    Registrar solicitud
+                </button>
+
+                <a href="{% url 'panel' %}" class="boton boton-gris">
+                    Volver al panel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script>
+
+        const contenedor = document.getElementById('contenedor-detalles');
+
+        const botonAgregar = document.getElementById('agregar-alimento');
+
+        botonAgregar.addEventListener('click', function() {
+
+            const primerDetalle = contenedor.querySelector('.detalle');
+
+            const nuevoDetalle = primerDetalle.cloneNode(true);
+
+            nuevoDetalle.querySelector('select').selectedIndex = 0;
+
+            nuevoDetalle.querySelector('input').value = '';
+            nuevoDetalle.querySelector('input').max = 500;
+            nuevoDetalle.querySelector('input').min = 1;
+            nuevoDetalle.querySelector('input').step = 1;
+
+            contenedor.appendChild(nuevoDetalle);
+
+        });
+
+        contenedor.addEventListener('click', function(event) {
+
+            if (event.target.classList.contains('eliminar-detalle')) {
+
+                const detalles = contenedor.querySelectorAll('.detalle');
+
+                if (detalles.length > 1) {
+                    event.target.closest('.detalle').remove();
+                } else {
+                    alert('Debes conservar al menos un alimento.');
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

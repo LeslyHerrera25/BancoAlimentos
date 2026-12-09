@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 22px 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 30px;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #315b45;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .descripcion {
+            color: #718075;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .acciones {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #547b5a;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: #3f6548;
+            transform: translateY(-1px);
+        }
+
+        .boton-secundario {
+            background: #e5eadf;
+            color: #405a45;
+        }
+
+        .boton-secundario:hover {
+            background: #d8e1d2;
+        }
+
+        .contenedor {
+            background: #fffefa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e7e8dc;
+            box-shadow: 0 4px 12px rgba(49, 91, 69, 0.06);
+            overflow-x: auto;
+        }
+
+        .contenedor h2 {
+            color: #315b45;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .subdescripcion {
+            color: #899187;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8e9e1;
+            font-size: 14px;
+        }
+
+        th {
+            background: #e9eee5;
+            color: #315b45;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #46574b;
+        }
+
+        tbody tr:hover {
+            background: #f8f8f2;
+        }
+
+        .vacio {
+            text-align: center;
+            color: #858f85;
+            padding: 25px;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #899187;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 25px 15px;
+            }
+
+            .encabezado {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .acciones {
+                width: 100%;
+            }
+
+            .acciones .boton {
+                flex: 1;
+                text-align: center;
+            }
+
+            .contenedor {
+                padding: 18px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Banco de Alimentos</h2>
+</header>
+
+<main>
+
+    <section class="encabezado">
+        <div>
+            <h1>Inventario de alimentos</h1>
+            <p class="descripcion">
+                Consulta de lotes, existencias y fechas de caducidad.
+            </p>
+        </div>
+
+        <div class="acciones">
+            <a href="{% url 'recibir_lote' %}" class="boton">
+                + Recibir donación
+            </a>
+
+            <a href="{% url 'panel' %}" class="boton boton-secundario">
+                Volver al panel
+            </a>
+        </div>
+    </section>
+
+    <section class="contenedor">
+
+        <h2>Lotes registrados</h2>
+        <p class="subdescripcion">
+            Información de los alimentos recibidos y disponibles en el inventario.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Lote</th>
+                    <th>Donante</th>
+                    <th>Alimento</th>
+                    <th>Recepción</th>
+                    <th>Caducidad</th>
+                    <th>Existencia</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lote in lotes %}
+                <tr>
+                    <td>{{ lote.idlote }}</td>
+                    <td>{{ lote.iddonante.nombre }}</td>
+                    <td>{{ lote.idalimento.nombre }}</td>
+                    <td>{{ lote.recepcion|date:"d/m/Y" }}</td>
+                    <td>{{ lote.caducidad|date:"d/m/Y" }}</td>
+                    <td>{{ lote.existencia }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="vacio">
+                        No hay lotes registrados en el inventario.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar donante | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 32px;
+            background: #fffefa;
+            border-radius: 15px;
+            border: 1px solid #e5e7dc;
+            box-shadow: 0 4px 15px rgba(49, 91, 69, 0.07);
+        }
+
+        h1 {
+            color: #315b45;
+            margin: 0 0 12px;
+            font-size: 27px;
+        }
+
+        .descripcion {
+            color: #788579;
+            margin: 0 0 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-top: 21px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #456849;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5ddd1;
+            border-radius: 8px;
+            background: #fdfdf9;
+            color: #34483b;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #789477;
+            box-shadow: 0 0 0 3px rgba(120, 148, 119, 0.15);
+        }
+
+        input:disabled {
+            background: #edf0e9;
+            color: #849084;
+            border-color: #e0e5dc;
+            cursor: not-allowed;
+        }
+
+        .error {
+            background: #f8e9e5;
+            color: #a3483d;
+            padding: 13px 16px;
+            border-radius: 8px;
+            border: 1px solid #efd1ca;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        button, .boton {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #547b5a;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        button:hover {
+            background: #3e6546;
+            transform: translateY(-2px);
+        }
+
+        .boton {
+            background: #e5eadf;
+            color: #456849;
+        }
+
+        .boton:hover {
+            background: #d5dfce;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #89958a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 25px 15px;
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones button,
+            .acciones .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🌾 Banco de Alimentos</h2>
+    </header>
+
+    <main>
+        <h1>Editar donante</h1>
+
+        <p class="descripcion">
+            Modifica los datos del donante seleccionado.
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>ID del donante</label>
+            <input type="text" value="{{ donante.iddonante }}" disabled>
+
+            <label>Nombre o razón social</label>
+            <input type="text" name="nombre"
+                   value="{{ donante.nombre }}" maxlength="100" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" name="correo"
+                   value="{{ donante.correo }}" maxlength="150" required>
+
+            <div class="acciones">
+                <button type="submit">Guardar cambios</button>
+
+                <a href="{% url 'lista_donantes' %}" class="boton">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        Sistema de Trazabilidad | Banco de Alimentos
+    </footer>
+
+</body>
+</html>

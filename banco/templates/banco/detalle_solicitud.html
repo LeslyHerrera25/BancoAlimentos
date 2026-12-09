@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de solicitud | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 22px 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 30px;
+        }
+
+        h1 {
+            color: #315b45;
+            margin-bottom: 8px;
+            font-size: 29px;
+        }
+
+        h2 {
+            color: #315b45;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #547b5a;
+            font-size: 17px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        main > p {
+            color: #718075;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .contenedor {
+            background: #fffefa;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            border: 1px solid #e7e8dc;
+            box-shadow: 0 4px 12px rgba(49, 91, 69, 0.06);
+            overflow-x: auto;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .dato {
+            padding: 16px;
+            background: #f3f1e9;
+            border: 1px solid #e7e8dc;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .dato strong {
+            display: block;
+            color: #547b5a;
+            margin-bottom: 7px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8e9e1;
+        }
+
+        th {
+            background: #e9eee5;
+            color: #315b45;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        td {
+            color: #46574b;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8f8f2;
+        }
+
+        .estado {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .suficiente {
+            color: #39734f;
+        }
+
+        .insuficiente {
+            color: #b45b50;
+        }
+
+        .mensaje {
+            padding: 14px 17px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .mensaje-success {
+            background: #e7f0e5;
+            color: #39734f;
+            border: 1px solid #d2e3d0;
+        }
+
+        .mensaje-error {
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #efd5cf;
+        }
+
+        .acciones {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e8e9e1;
+        }
+
+        .acciones form {
+            margin: 0;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #547b5a;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: #3f6548;
+            transform: translateY(-1px);
+        }
+
+        .boton-volver {
+            background: #e5eadf;
+            color: #405a45;
+        }
+
+        .boton-volver:hover {
+            background: #d8e1d2;
+        }
+
+        .boton-deshabilitado {
+            background: #c8cec4;
+            color: #69736a;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .boton-deshabilitado:hover {
+            background: #c8cec4;
+            transform: none;
+        }
+
+        .aviso {
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin-top: 22px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .aviso-ok {
+            background: #e7f0e5;
+            color: #39734f;
+            border: 1px solid #d2e3d0;
+        }
+
+        .aviso-error {
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #efd5cf;
+        }
+
+        .vacio {
+            color: #858f85;
+            padding: 18px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #899187;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .contenedor {
+                padding: 18px;
+            }
+
+            .acciones {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .acciones form,
+            .acciones .boton {
+                width: 100%;
+            }
+
+            .acciones form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Banco de Alimentos</h2>
+</header>
+
+<main>
+
+    <h1>Detalle de solicitud</h1>
+    <p>Revisa los productos solicitados y la disponibilidad del inventario.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mensaje
+                {% if message.tags == 'success' %}mensaje-success
+                {% else %}mensaje-error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="contenedor">
+
+        <h2>Información general</h2>
+
+        <div class="datos">
+            <div class="dato">
+                <strong>Folio</strong>
+                {{ solicitud.folio }}
+            </div>
+
+            <div class="dato">
+                <strong>Organización</strong>
+                {{ solicitud.idorganizacion.nombre }}
+            </div>
+
+            <div class="dato">
+                <strong>Fecha</strong>
+                {{ solicitud.fecha|date:"d/m/Y" }}
+            </div>
+
+            <div class="dato">
+                <strong>Estado</strong>
+                {{ solicitud.estado }}
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contenedor">
+
+        <h2>Productos solicitados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Alimento</th>
+                    <th>Cantidad solicitada</th>
+                    <th>Inventario disponible</th>
+                    <th>Disponibilidad</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.detalle.idalimento.nombre }}</td>
+                    <td>{{ producto.detalle.cantidad }}</td>
+                    <td>{{ producto.disponible }}</td>
+                    <td>
+                        {% if producto.suficiente %}
+                            <span class="estado suficiente">Suficiente</span>
+                        {% else %}
+                            <span class="estado insuficiente">Insuficiente</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="vacio">
+                        Esta solicitud no tiene productos registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </section>
+
+    <section class="contenedor">
+
+        <h2>Lotes disponibles</h2>
+
+        {% for producto in productos %}
+
+            <h3>{{ producto.detalle.idalimento.nombre }}</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lote</th>
+                        <th>Donante</th>
+                        <th>Caducidad</th>
+                        <th>Existencia</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for lote in producto.lotes %}
+                    <tr>
+                        <td>{{ lote.idlote }}</td>
+                        <td>{{ lote.iddonante.nombre }}</td>
+                        <td>{{ lote.caducidad|date:"d/m/Y" }}</td>
+                        <td>{{ lote.existencia }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="vacio">
+                            No hay lotes disponibles para este alimento.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% endfor %}
+
+        {% if inventario_suficiente %}
+            <div class="aviso aviso-ok">
+                El inventario disponible es suficiente para cubrir todos los productos solicitados.
+            </div>
+        {% else %}
+            <div class="aviso aviso-error">
+                No hay inventario suficiente para cubrir esta solicitud.
+                No es posible confirmar la entrega.
+            </div>
+        {% endif %}
+
+        <div class="acciones">
+
+            {% if solicitud.estado == 'Pendiente' %}
+
+                {% if inventario_suficiente %}
+                    <form method="POST"
+                          action="{% url 'cumplir_solicitud' solicitud.idsolicitud %}"
+                          onsubmit="return confirm('¿Confirmas el cumplimiento de esta solicitud?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="boton">
+                            Confirmar entrega
+                        </button>
+                    </form>
+                {% else %}
+                    <button class="boton boton-deshabilitado" disabled>
+                        No se puede confirmar
+                    </button>
+                {% endif %}
+
+            {% else %}
+                <p class="estado suficiente">
+                    Esta solicitud ya fue procesada.
+                </p>
+            {% endif %}
+
+            <a href="{% url 'lista_solicitudes' %}"
+               class="boton boton-volver">
+                Volver a solicitudes
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>

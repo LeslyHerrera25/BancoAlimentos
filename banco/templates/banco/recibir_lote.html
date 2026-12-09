@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recepción de donaciones | Banco de Alimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f1e9;
+            color: #34483b;
+        }
+
+        header {
+            background: #315b45;
+            color: white;
+            padding: 23px 35px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        h1 {
+            color: #315b45;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            color: #849087;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .contenedor {
+            background: #fffefa;
+            padding: 32px;
+            border-radius: 15px;
+            border: 1px solid #e8ebe3;
+            box-shadow: 0 5px 18px rgba(40, 65, 45, 0.08);
+        }
+
+        .seccion-titulo {
+            color: #315b45;
+            font-size: 17px;
+            margin: 0 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8ebe3;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #405746;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8dfd5;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #34483b;
+            background: white;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #78977a;
+            box-shadow: 0 0 0 3px rgba(120, 151, 122, 0.15);
+        }
+
+        .ayuda {
+            color: #849087;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .mensajes {
+            margin-top: 20px;
+        }
+
+        .exito, .error {
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .exito {
+            background: #e6f1e5;
+            color: #386641;
+            border: 1px solid #c6dfc4;
+        }
+
+        .error {
+            background: #f7e9e5;
+            color: #a84f45;
+            border: 1px solid #ebcbc4;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #e8ebe3;
+        }
+
+        .boton {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            transform: translateY(-1px);
+        }
+
+        .boton-verde {
+            background: #547b5a;
+            color: white;
+        }
+
+        .boton-verde:hover {
+            background: #426748;
+        }
+
+        .boton-gris {
+            background: #e5eadf;
+            color: #405746;
+        }
+
+        .boton-gris:hover {
+            background: #d9e1d2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #849087;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 0 15px;
+                margin: 25px auto;
+            }
+
+            .contenedor {
+                padding: 22px;
+            }
+
+            .fila {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .botones {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Banco de Alimentos</h2>
+</header>
+
+<main>
+
+    <h1>Recepción de donaciones</h1>
+
+    <p class="descripcion">
+        Registra los alimentos y las cantidades que ingresan al banco.
+    </p>
+
+    <section class="contenedor">
+
+        <h3 class="seccion-titulo">Información de la donación</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="donante">Donante</label>
+                <select id="donante" name="donante" required>
+                    <option value="">Selecciona un donante</option>
+                    {% for donante in donantes %}
+                        <option value="{{ donante.iddonante }}">
+                            {{ donante.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="alimento">Alimento</label>
+                <select id="alimento" name="alimento" required>
+                    <option value="">Selecciona un alimento</option>
+                    {% for alimento in alimentos %}
+                        <option value="{{ alimento.idalimento }}">
+                            {{ alimento.nombre }} ({{ alimento.unidad }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <h3 class="seccion-titulo">Fechas y cantidad</h3>
+
+            <div class="fila">
+
+                <div class="campo">
+                    <label for="recepcion">Fecha de recepción</label>
+                    <input type="date" id="recepcion" name="recepcion" value="{{ fecha_actual }}" readonly required>
+                    <p class="ayuda">Día en que se recibió la donación.</p>
+                </div>
+
+
+                <div class="campo">
+                    <label for="caducidad">Fecha de caducidad</label>
+                    <input
+                        type="date"
+                        id="caducidad"
+                        name="caducidad"
+                        min="{{ fecha_minima_caducidad }}"
+                        required
+                    >
+                    <p class="ayuda">
+                        El alimento debe tener al menos 15 días antes de caducar.
+                    </p>
+                </div>
+
+                <div class="campo">
+                    <label for="existencia">Cantidad recibida</label>
+                    <input
+                        type="number"
+                        id="existencia"
+                        name="existencia"
+                        min="1"
+                        max="500"
+                        step="1"
+                        required
+                    >
+                    <p class="ayuda">
+                        Ingresa una cantidad entre 1 y 500 unidades.
+                    </p>
+                </div>
+
+            {% if messages %}
+                <div class="mensajes">
+                    {% for mensaje in messages %}
+                        <p class="{% if mensaje.tags == 'success' %}exito{% else %}error{% endif %}">
+                            {{ mensaje }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="botones">
+                <button type="submit" class="boton boton-verde">
+                    Registrar recepción
+                </button>
+
+                <a href="{% url 'panel' %}" class="boton boton-gris">
+                    Volver al panel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    Sistema de Trazabilidad | Banco de Alimentos
+</footer>
+
+</body>
+</html>
